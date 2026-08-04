@@ -7,7 +7,7 @@ source.include_exts = py,png,jpg,kv,atlas
 version = 0.1
 
 # Requerimientos sin anclaje estricto para que el servidor resuelva los conflictos
-requirements = python3,kivy,kivymd,openpyxl,requests,python-dateutil
+requirements = python3==3.11.6,hostpython3==3.11.6,kivy==2.3.0,kivymd==1.2.0,openpyxl,requests,python-dateutil
 
 orientation = portrait
 fullscreen = 0
