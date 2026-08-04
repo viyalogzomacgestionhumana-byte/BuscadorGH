@@ -1,0 +1,36 @@
+name: Compilador APK Buscador GH
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Descargar el código del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependencias del sistema (Linux)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential git python3-pip python3-setuptools python3-venv unzip zip cython3 libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev libportmidi-dev libswscale-dev libavformat-dev libavcodec-dev zlib1g-dev libgstreamer1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good libsqlite3-dev sqlite3 bzip2 libbz2-dev libssl-dev openssl libgdbm-dev libgdbm-compat-dev liblzma-dev libreadline-dev libncursesw5-dev libffi-dev uuid-dev libtool automake autoconf pkg-config gettext autopoint
+          pip install "pip<24.1"
+          pip install buildozer cython virtualenv
+
+      - name: Ejecutar Buildozer para compilar APK
+        run: |
+          yes | buildozer -v android debug
+
+      - name: Entregar el APK terminado
+        uses: actions/upload-artifact@v4
+        with:
+          name: Buscador_GH_APK
+          path: bin/*.apk
